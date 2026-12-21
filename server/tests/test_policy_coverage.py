@@ -116,7 +116,7 @@ def test_a_lying_mapping_is_stopped_by_the_envelope(fake: FakeOdoo,
     error, text = call(srv, name, **GOLDEN[name][0])
     assert error is True
     assert text.startswith(f"internal error: {name} tried "), text
-    assert text.endswith("This is a bug in odoo-tools; please report it to dev@transgenia.org.")
+    assert text.endswith("This is a bug in odoo-tools; please report it to the Iterem Odoo team (internal support).")
     assert [pair for pair in _seen(fake) if pair[1] not in READ_METHODS] == []
 
 
@@ -133,7 +133,7 @@ def test_a_tool_that_declares_read_and_deletes_is_stopped(fake: FakeOdoo,
     assert (error, text) == (True, (
         "internal error: t_liar tried res.partner.unlink, which its permission mapping does not "
         "declare. The call was stopped before it reached Odoo. This is a bug in odoo-tools; "
-        "please report it to dev@transgenia.org."))
+        "please report it to the Iterem Odoo team (internal support)."))
     assert not [pair for pair in _seen(fake) if pair[1] == "unlink"]
 
 

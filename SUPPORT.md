@@ -1,5 +1,10 @@
 # Support
 
+> **Iterem fork.** This is `iterem/odoo-tools`, Iterem's audited fork of Transgenia's
+> odoo-tools. For Iterem users, support is internal: ask the Iterem Odoo team. The
+> Transgenia contacts in the upstream text below do not apply to this fork. See
+> [ITEREM.md](ITEREM.md).
+
 **odoo-tools** is built and maintained by [Transgenia](https://transgenia.org)
 (Centrum Transgenia SAS).
 

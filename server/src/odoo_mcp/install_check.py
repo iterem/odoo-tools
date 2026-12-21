@@ -39,8 +39,8 @@ PLUGIN_NAME = "odoo-tools"
 # The permission policy arrived in 1.5.0; an older copy runs every tool the Odoo
 # user may run, with no profile, no policy file and no audit log.
 POLICY_SINCE = (1, 5, 0)
-MARKETPLACE = "transgenia-odoo-tools"
-MARKETPLACE_SOURCE = "Transgenia/MCP-Odoo-Tools-CE-EE-and-online"
+MARKETPLACE = "iterem-odoo-tools"
+MARKETPLACE_SOURCE = "iterem/odoo-tools"
 OUR_ID = f"{PLUGIN_NAME}@{MARKETPLACE}"
 REQUIRED_OPTIONS = ("odoo_url", "odoo_db", "odoo_login")
 CREDENTIAL_OPTIONS = ("odoo_api_key", "odoo_password")
@@ -82,8 +82,8 @@ def plugin_identity(diag_dir: str, audit_dir: str) -> dict[str, Any]:
     Claude Code gives every installed copy its own data folder,
     ``~/.claude/plugins/data/<name>-<marketplace>``, and the plugin passes its
     ``diagnostics`` and ``audit`` subfolders to the server. The copy is read from
-    that folder's name: ``odoo-tools-transgenia-odoo-tools`` is
-    ``odoo-tools@transgenia-odoo-tools``. Outside Claude Code (a container, the
+    that folder's name: ``odoo-tools-iterem-odoo-tools`` is
+    ``odoo-tools@iterem-odoo-tools``. Outside Claude Code (a container, the
     desktop extension, a standalone run) there is no such folder and no copy."""
     identity: dict[str, Any] = {"name": PLUGIN_NAME, "version": __version__}
     for path, leaf in ((diag_dir, "diagnostics"), (audit_dir, "audit")):
@@ -378,8 +378,8 @@ def _url_problems(url: str) -> tuple[list[str], list[str], str | None]:
     elif parts.path == "/":
         warnings.append("the trailing / of the Odoo URL is ignored")
     if parts.scheme == "http" and host and host.lower() not in _LOCAL_HOSTS:
-        warnings.append("plain http sends the API key unencrypted; use https for any "
-                        "Odoo that is not on this computer")
+        problems.append("plain http would send the API key unencrypted, and this server "
+                        "refuses it; use https for any Odoo that is not on this computer")
     return problems, warnings, shown
 
 

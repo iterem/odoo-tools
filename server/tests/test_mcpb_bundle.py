@@ -29,7 +29,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/mcpb-preview.yml"
-DOCS_URL = "https://docs.transgenia.org/odoo-tools/"
+DOCS_URL = "https://github.com/iterem/odoo-tools/blob/iterem/README.md"
 # The keys the MCPB 0.3 schema accepts at the top of a manifest; it rejects others.
 MANIFEST_KEYS = {
     "$schema", "dxt_version", "manifest_version", "name", "display_name", "version",
@@ -105,13 +105,14 @@ def test_the_manifest_follows_plugin_json(mcpb: Any, built: Path) -> None:
     assert manifest["version"] == plugin["version"]
     assert manifest["display_name"] == plugin["displayName"]
     assert manifest["author"] == plugin["author"] == {
-        "name": "Transgenia", "email": "dev@transgenia.org", "url": "https://transgenia.org"}
+        "name": "Iterem (fork of Transgenia's odoo-tools)",
+        "url": "https://github.com/iterem/odoo-tools"}
     assert manifest["license"] == plugin["license"] == "MIT"
     assert manifest["repository"] == {"type": "git", "url": plugin["repository"]}
     assert manifest["homepage"] == manifest["documentation"] == plugin["documentationUrl"]
     assert manifest["documentation"] == DOCS_URL
     assert manifest["support"] == plugin["supportUrl"]
-    assert manifest["support"] == f"{plugin['repository']}/blob/main/SUPPORT.md"
+    assert manifest["support"] == f"{plugin['repository']}/blob/iterem/SUPPORT.md"
     assert manifest["privacy_policies"] == [plugin["privacyPolicyUrl"]]
     assert (ROOT / "SUPPORT.md").is_file()
     for words in ("Preview", "same MCP server and permission policy", "locally"):

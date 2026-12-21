@@ -155,7 +155,9 @@ def test_the_server_answers_with_a_fixed_error_and_logs_no_password(
     assert result["isError"] is True
     assert CANARY not in json.dumps(result)
     assert CANARY not in caplog.text
-    assert "cannot be read" in result["content"][0]["text"]
+    # iterem: a plain-http URL is refused first (https only), with a fixed text as well.
+    text = result["content"][0]["text"]
+    assert "cannot be read" in text or "must use https" in text
 
 
 # -- a password with a raw #, / or ? ------------------------------------------------------

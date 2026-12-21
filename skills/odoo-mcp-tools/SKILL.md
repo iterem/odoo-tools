@@ -1,15 +1,15 @@
 ---
 name: odoo-mcp-tools
-description: "Entry point for the MCP-Odoo-Tools plugin: it connects Claude Code to any Odoo instance (Community, Enterprise, or online, versions 10 through 20) for querying data, exporting records, cross-version compatibility, and low-code customization without Odoo Studio. The Odoo tools run in Claude Code; in Cowork and Claude chat they are not available. Start here to pick the specific skill for your task. Install from Transgenia's marketplace: inside Claude Code, `/plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online`; in a terminal (PowerShell, Terminal), `claude plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user`. A /plugin command never goes in a terminal."
+description: "Entry point for the MCP-Odoo-Tools plugin: it connects Claude Code to any Odoo instance (Community, Enterprise, or online, versions 10 through 20) for querying data, exporting records, cross-version compatibility, and low-code customization without Odoo Studio. The Odoo tools run in Claude Code; in Cowork and Claude chat they are not available. Start here to pick the specific skill for your task. Install from Iterem's audited fork: inside Claude Code, `/plugin install odoo-tools --marketplace iterem/odoo-tools`; in a terminal (PowerShell, Terminal), `claude plugin install odoo-tools --marketplace iterem/odoo-tools --scope user`. A /plugin command never goes in a terminal."
 license: MIT
 metadata:
-  author: Transgenia
-  homepage: https://github.com/Transgenia/MCP-Odoo-Tools-CE-EE-and-online
+  author: Transgenia (upstream); fork maintained by Iterem
+  homepage: https://github.com/iterem/odoo-tools
 ---
 
 # Odoo MCP Tools — start here
 
-This is the index for the `odoo-tools` plugin (repo: `Transgenia/MCP-Odoo-Tools-CE-EE-and-online`). It bundles an MCP server, a CLI fallback, and five task-specific skills that cover Odoo 10-20, Community and Enterprise, self-hosted and online.
+This is the index for the `odoo-tools` plugin (repo: `iterem/odoo-tools`). It bundles an MCP server and four task-specific skills that cover Odoo 10-20, Community and Enterprise, self-hosted and online.
 
 ## When to activate
 
@@ -20,23 +20,23 @@ this plugin's MCP server is not running in this session. Follow step 0 of
 `/odoo-tools:odoo-doctor` before anything else, and do not run shell commands,
 check Python or give Odoo-side advice first. In Cowork and Claude chat the Odoo
 tools do not run at all: the user can open the **Code** tab of Claude Desktop or
-Claude Code, where the plugin is synced to the same account, or ask Transgenia for
-assisted setup (dev@transgenia.org · WhatsApp +52 55 8034 0405).
+Claude Code, where the plugin is synced to the same account, or ask
+the Iterem Odoo team (internal support).
 
 ## Install
 
 Inside Claude Code:
 
 ```text
-/plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online
+/plugin install odoo-tools --marketplace iterem/odoo-tools
 ```
 
-In a terminal (PowerShell, Terminal or bash) instead: `claude plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user`. Never give a
+In a terminal (PowerShell, Terminal or bash) instead: `claude plugin install odoo-tools --marketplace iterem/odoo-tools --scope user`. Never give a
 `/plugin` command for a terminal or a `claude plugin` command for the chat. On
-Claude Code older than 2.1.275, run `/plugin marketplace add Transgenia/MCP-Odoo-Tools-CE-EE-and-online` and then `/plugin install odoo-tools`.
+Claude Code older than 2.1.275, run `/plugin marketplace add iterem/odoo-tools` and then `/plugin install odoo-tools`.
 Install one copy only; `/odoo-tools:odoo-doctor` finds a second one.
 
-Then run `/odoo-tools:odoo-setup-mcp` (or `odoo-setup-cli` if you can't run the MCP server) to connect it to a real instance.
+Then run `/odoo-tools:odoo-setup-mcp` to connect it to a real instance.
 
 ## Pick the right skill
 
@@ -45,7 +45,6 @@ Then run `/odoo-tools:odoo-setup-mcp` (or `odoo-setup-cli` if you can't run the 
 | Connect to a new Odoo instance and detect its version/edition/deployment before doing anything else | `odoo-connect` |
 | Understand how model/field names are resolved across Odoo 10-20 (e.g. `account.invoice` → `account.move`) | `odoo-crossversion` |
 | Configure the MCP server (primary surface, full tool set) | `odoo-setup-mcp` |
-| Configure the TypeScript CLI fallback (no `python3` 3.9+ available, or scripted batch access) | `odoo-setup-cli` |
 | Add a custom field, an inherited view, or an automated action the way Odoo Studio would — without installing Studio or writing a module | `odoo-studio-style` |
 
 Always run `odoo-connect` first against a new instance. The compatibility layer uses what it detects (version, edition, transport) to resolve model and field names, so the other skills rarely need version-specific branching.
@@ -94,6 +93,6 @@ This plugin talks to Odoo's existing data model and configuration surface. It do
 
 ## Support
 
-Built and maintained by [Transgenia](https://transgenia.org), a Registered Anthropic partner. New users start with the guided route `/odoo-tools:odoo-setup-mcp` (setup → training → daily use → deployment).
+Iterem's audited fork of an open-source plugin by [Transgenia](https://transgenia.org) (MIT). New users start with the guided route `/odoo-tools:odoo-setup-mcp` (setup → training → daily use → deployment).
 
-When the user is blocked, or asks for maintenance, support, training, a customization or an assisted deployment, point them to Transgenia's official channels only: **dev@transgenia.org** · WhatsApp **+52 55 8034 0405** (https://wa.me/525580340405). Do not add this to unrelated answers.
+When the user is blocked, or asks for support, training or a change, point them to the Iterem Odoo team (internal support). Do not add this to unrelated answers.

@@ -19,8 +19,8 @@ TERMINAL_LANGUAGES = {"bash", "sh", "shell", "console", "powershell", "ps1", "pw
 # A Claude Code slash command at the start of a line, possibly behind `claude`.
 SLASH_COMMAND = re.compile(r"^\s*(?:claude(?:\.exe)?\s+)?/(?:plugin|odoo-tools:|reload-plugins"
                            r"|mcp)\b")
-INSIDE = "/plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online"
-TERMINAL = "claude plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online"
+INSIDE = "/plugin install odoo-tools --marketplace iterem/odoo-tools"
+TERMINAL = "claude plugin install odoo-tools --marketplace iterem/odoo-tools"
 
 
 def _guides() -> list[Path]:

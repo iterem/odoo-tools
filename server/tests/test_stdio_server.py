@@ -146,7 +146,9 @@ def test_tool_call_success_error_and_bug(echo_tool: None) -> None:
 
     bug = srv.handle(_req("tools/call", {"name": "t_echo", "arguments": {"fail": "bug"}}))
     assert bug["result"]["isError"] is True
-    assert "boom" in bug["result"]["content"][0]["text"]
+    # iterem: an unexpected error shows its class only, never its message.
+    assert "RuntimeError" in bug["result"]["content"][0]["text"]
+    assert "boom" not in bug["result"]["content"][0]["text"]
     assert srv.manager.calls == ["t_echo", "t_echo", "t_echo"]  # type: ignore[attr-defined]
 
 

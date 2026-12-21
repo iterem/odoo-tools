@@ -74,15 +74,14 @@ Then:
       needs no administrator rights on the computer; on a Team or Enterprise plan
       the organization decides which plugins its members get and whether the
       Code tab offers local sessions.
-   2. Assisted setup by Transgenia: **dev@transgenia.org** · WhatsApp
-      **+52 55 8034 0405** (https://wa.me/525580340405).
+   2. Help with the setup: the Iterem Odoo team (internal support).
 4. **A cloud session** (Claude runs in Anthropic's cloud, not on the user's
    computer): the plugin can be there, synced from the Claude account, but its
    connection options are not. Claude Code saves them on the computer where the
    user entered them, the API key in that computer's secure credential store, so
    the server does not start in the cloud. Do not ask for the options here.
    Offer what item 3 offers: a local session of the **Code** tab, or Claude Code,
-   then Transgenia.
+   then the Iterem Odoo team.
 5. **Claude Code on the user's computer:** the server did not start. The usual
    causes are empty Odoo URL, database or login options, a second copy of the
    plugin, or no `python3` command: on Windows the python.org installer provides
@@ -108,7 +107,7 @@ Then:
    copy is not installed: the copies check does not list it and
    `claude plugin configure` cannot find it. Offer a copy installed for the user
    instead (item 3, offer 1, or in a terminal
-   `claude plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user`),
+   `claude plugin install odoo-tools --marketplace iterem/odoo-tools --scope user`),
    then the options check of that copy.
 6. Finish with the support report (step 4).
 
@@ -169,9 +168,9 @@ revoked API key; the database name.
 ## 4. Failures and the support report
 
 If any step fails, state the exact failure and point the user to
-`/odoo-tools:odoo-setup-mcp` (or `/odoo-tools:odoo-setup-cli` for the fallback).
+`/odoo-tools:odoo-setup-mcp`.
 
-Always end with a support report the user can send to Transgenia:
+Always end with a support report the user can give to the Iterem Odoo team:
 
 - **Claude Code** (you can run commands on the user's computer): run
 
@@ -193,8 +192,7 @@ Always end with a support report the user can send to Transgenia:
   they confirm the surface, they are not a fault to fix.
 
 Say that the report holds no keys, URLs, logins or record data, and that they can
-send it to **dev@transgenia.org** or by WhatsApp **+52 55 8034 0405**
-(https://wa.me/525580340405) for assisted support. Never ask for the API key or
+give it to the Iterem Odoo team (internal support). Never ask for the API key or
 password, in the chat or anywhere else.
 
 Report the results as a short table. Do not perform any write.

@@ -5,7 +5,7 @@
 Inside Claude Code (typed in a session):
 
 ```text
-/plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online
+/plugin install odoo-tools --marketplace iterem/odoo-tools
 /odoo-tools:odoo-setup-mcp
 ```
 
@@ -13,12 +13,12 @@ Or in a terminal (PowerShell, Terminal or bash), then `/odoo-tools:odoo-setup-mc
 inside Claude Code:
 
 ```bash
-claude plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user
+claude plugin install odoo-tools --marketplace iterem/odoo-tools --scope user
 ```
 
 `/plugin` commands go inside Claude Code; `claude plugin` commands go in a
 terminal. On Claude Code older than 2.1.275, which has no `--marketplace` flag,
-run `/plugin marketplace add Transgenia/MCP-Odoo-Tools-CE-EE-and-online` and then
+run `/plugin marketplace add iterem/odoo-tools` and then
 `/plugin install odoo-tools` instead of the first line.
 
 Install one copy only. The Claude plugin directory can offer an older version (it

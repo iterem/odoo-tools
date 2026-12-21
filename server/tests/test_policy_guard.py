@@ -86,7 +86,7 @@ def field_text(op: str, model: str, name: str, *, by_file: bool = False,
 def envelope_text(tool: str, model: str, method: str) -> str:
     return (f"internal error: {tool} tried {model}.{method}, which its permission mapping does "
             "not declare. The call was stopped before it reached Odoo. This is a bug in "
-            "odoo-tools; please report it to dev@transgenia.org.")
+            "odoo-tools; please report it to the Iterem Odoo team (internal support).")
 
 
 def raises(fn: Any, *args: Any, **kwargs: Any) -> PolicyError:
@@ -950,7 +950,7 @@ def test_a_bug_in_the_guard_refuses_the_call_without_echoing_anything(
     assert error is True and text == (
         "internal error: the odoo-tools permission policy could not check a call of "
         "odoo_search_read (KeyError), so it was stopped before it reached Odoo (fail closed). "
-        "This is a bug in odoo-tools; please report it to dev@transgenia.org.")
+        "This is a bug in odoo-tools; please report it to the Iterem Odoo team (internal support).")
     assert raw.sent() == []
     assert "SECRET-MARKER-9" not in caplog.text
 

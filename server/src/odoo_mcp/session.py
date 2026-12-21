@@ -11,6 +11,7 @@ import secrets
 import threading
 from dataclasses import dataclass, field
 from typing import Any
+from urllib.parse import urlsplit
 
 from .cache import SchemaCache
 from .compat import EnvFacts, probe
@@ -18,6 +19,22 @@ from .errors import ConfigError
 from .transport.fallback import FallbackTransport
 
 log = logging.getLogger(__name__)
+
+# iterem: plain http is refused except on this computer, so the API key or the
+# password never crosses a network unencrypted.
+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def url_is_encrypted_or_local(url: str) -> bool:
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        return False
+    scheme = parts.scheme.lower()
+    if scheme == "https":
+        return True
+    return scheme == "http" and (host in LOCAL_HOSTS or host.endswith(".localhost"))
 
 # Per process, never persisted or logged: it keys the HMAC of the secret in
 # Credentials.session_key(), so a key from one process means nothing in another.
@@ -81,6 +98,9 @@ class OdooSession:
                  cache_ttl: int = 300, default_lang: str = "user") -> None:
         if not (creds.url and creds.db and creds.login and creds.secret):
             raise ConfigError("incomplete Odoo credentials (need url, db, login, secret)")
+        if not url_is_encrypted_or_local(creds.url):
+            raise ConfigError("the Odoo URL must use https (plain http is allowed only for "
+                              "localhost): the API key would travel unencrypted")
         self.creds = creds
         self.transport = FallbackTransport(
             creds.url, timeout=timeout, pref=transport_pref, secret_kind=creds.secret_kind

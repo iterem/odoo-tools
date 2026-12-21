@@ -13,8 +13,8 @@ data folder and the plugin's own folder. Exactly:
     rotated diagnostics/server.jsonl.1 (the MCP server's own log,
     server/src/odoo_mcp/diagnostics.py), with a bounded read of each end; whether
     diagnostics/hook.jsonl exists (none yet: the first session, when only Claude is
-    told); whether diagnostics/container-mode exists (/odoo-tools:deploy-local creates
-    it in its container mode); and the timestamps of the daily notices;
+    told); whether diagnostics/container-mode exists (upstream's container mode,
+    removed from the iterem fork); and the timestamps of the daily notices;
   * in the plugin's folder: the version in .claude-plugin/plugin.json.
 
 It writes one session_start line to diagnostics/hook.jsonl (the server writes
@@ -86,9 +86,10 @@ _HOME = re.compile(r"^(?:/Users/[^/]+|/home/[^/]+|/root|[A-Za-z]:\\Users\\[^\\]+
                    re.IGNORECASE)
 _E_CODE = re.compile(r"E[0-9]{1,2}")
 
-TRANSGENIA = "Transgenia: dev@transgenia.org, WhatsApp +52 55 8034 0405"
-# The surface first; then, in this order (docs/product-rules.md, rule 3), the Code tab or
-# Claude Code and assisted setup by Transgenia; then where the options are set and the doctor.
+# iterem: support is internal; no external contact is injected into Claude's context.
+SUPPORT = "the Iterem Odoo team (internal support)"
+# The surface first; then, in this order, the Code tab or Claude Code and internal
+# support; then where the options are set and the doctor.
 SURFACE_CONTEXT = (
     "odoo-tools plugin status: In Cowork and Claude chat this plugin's Odoo tools (odoo_*) "
     "do not run at all, whatever Python or options (any Python 3.9 or newer, 3.15 "
@@ -96,7 +97,7 @@ SURFACE_CONTEXT = (
     "commands load there, and nothing is wrong with the user's account, Odoo or "
     "Python; no update of the plugin changes that. Offer the user, in this order: a local session of the Code tab "
     "of Claude Desktop (the plugin is synced there when they sign in with the same "
-    "account) or Claude Code; and assisted setup by " + TRANSGENIA
+    "account) or Claude Code; and help from " + SUPPORT
     + ". In Claude Code, the connection options are set in /plugin > odoo-tools > "
     "Configure options, where the user types them, never in the chat. "
     "/odoo-tools:odoo-doctor diagnoses. This note comes from the plugin's local "
@@ -107,9 +108,8 @@ SURFACE_CONTEXT = (
 SURFACE_MESSAGE = (
     "odoo-tools: In Cowork and Claude chat this plugin's Odoo tools do not run, whatever "
     "Python or options. Open a local session of the Code tab of Claude Desktop (the plugin "
-    "is synced there when you sign in with the same account) or Claude Code, or ask for "
-    "assisted setup by "
-    + TRANSGENIA + ". In Claude Code, set the connection in /plugin > odoo-tools > "
+    "is synced there when you sign in with the same account) or Claude Code, or ask "
+    + SUPPORT + ". In Claude Code, set the connection in /plugin > odoo-tools > "
     "Configure options. /odoo-tools:odoo-doctor diagnoses."
 )
 
@@ -502,7 +502,7 @@ def main() -> int:
         if diag:
             _write_record(diag, session_record(now, event, entrypoint, last, age, container))
         if container:
-            return 0  # the container server from /odoo-tools:deploy-local is in use
+            return 0  # a container server (upstream's container mode) is in use
         surface = not fresh
         if not surface and locked is None:
             return 0

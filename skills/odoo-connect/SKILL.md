@@ -1,6 +1,6 @@
 ---
 name: odoo-connect
-description: Discover a target Odoo instance — version, edition (CE/EE) and deployment (onprem/SaaS) — before running operations, and choose the right surface (MCP vs CLI).
+description: Discover a target Odoo instance — version, edition (CE/EE) and deployment (onprem/SaaS) — before running operations, through the MCP server.
 ---
 
 # Odoo — connection & environment discovery
@@ -13,8 +13,8 @@ this plugin's MCP server is not running in this session. Follow step 0 of
 `/odoo-tools:odoo-doctor` before anything else, and do not run shell commands,
 check Python or give Odoo-side advice first. In Cowork and Claude chat the Odoo
 tools do not run at all: the user can open the **Code** tab of Claude Desktop or
-Claude Code, where the plugin is synced to the same account, or ask Transgenia for
-assisted setup (dev@transgenia.org · WhatsApp +52 55 8034 0405).
+Claude Code, where the plugin is synced to the same account, or ask
+the Iterem Odoo team (internal support).
 
 ## 1. Identify the environment (MCP)
 
@@ -31,7 +31,7 @@ Call `odoo_version`. It returns:
 - `policy` (the odoo-tools permission policy in force; missing means a copy older
   than 1.5.0 answered: stop and run `/odoo-tools:odoo-doctor`)
 - `plugin` (the odoo-tools `version` that answered and, in Claude Code, its `copy`,
-  such as `odoo-tools@transgenia-odoo-tools`)
+  such as `odoo-tools@iterem-odoo-tools`)
 
 Record these. The compat layer uses them to resolve model/field names, so you
 almost never need version-specific branching in your queries.
@@ -63,4 +63,4 @@ hit one, the instance is CE — pick a Community-available alternative.
 ## Surface choice
 
 - **MCP server (primary):** full tool set + compat layer + export. Default.
-- **CLI fallback:** when the MCP server can't run, or for shell/batch scripts.
+- No CLI fallback in this fork: if the MCP server can't run, see `/odoo-tools:odoo-doctor`.

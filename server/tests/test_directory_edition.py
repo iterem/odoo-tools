@@ -194,8 +194,8 @@ def test_the_full_local_plugin_still_fails_the_four_portal_rules() -> None:
     _tracked()  # skips outside a git checkout
     report = _preflight().run(ROOT, tracked=True)
     errors = {f["code"] for f in report["findings"] if f["severity"] == "error"}
-    assert {"LOCAL_CODE_HOOK_COMMAND", "LOCAL_CODE_MCP_SERVER", "LOCAL_CODE_FILE_TYPE",
-            "LOCAL_CODE_UNKNOWN_KEY"} <= errors
+    # iterem: the fork's plugin.json no longer carries the key behind LOCAL_CODE_UNKNOWN_KEY.
+    assert {"LOCAL_CODE_HOOK_COMMAND", "LOCAL_CODE_MCP_SERVER", "LOCAL_CODE_FILE_TYPE"} <= errors
 
 
 def test_the_root_shows_the_edition_as_a_claude_plugin_folder_that_is_not_its_own() -> None:
@@ -291,7 +291,7 @@ def test_the_preflight_still_finds_every_file_the_portal_listed_for_v163(tmp_pat
     assert where("UNREAD_ASSET_REFERENCED") == PORTAL_V163["UNREAD_ASSET_REFERENCED"]
     assert where("ASSETS_PASSED_UNREAD") == PORTAL_V163["ASSETS_PASSED_UNREAD"]
     errors = {f["code"] for f in report["findings"] if f["severity"] == "error"}
-    assert {"LOCAL_CODE_HOOK_COMMAND", "LOCAL_CODE_MCP_SERVER", "LOCAL_CODE_FILE_TYPE",
-            "LOCAL_CODE_UNKNOWN_KEY"} <= errors
+    # iterem: the fork's plugin.json no longer carries the key behind LOCAL_CODE_UNKNOWN_KEY.
+    assert {"LOCAL_CODE_HOOK_COMMAND", "LOCAL_CODE_MCP_SERVER", "LOCAL_CODE_FILE_TYPE"} <= errors
     # The review of v1.6.3 has no INVENTORY_GAPS, and the two SKILL.md that had one are quoted.
     assert not where("INVENTORY_GAPS") and not where("FRONTMATTER")

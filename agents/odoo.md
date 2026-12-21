@@ -1,6 +1,6 @@
 ---
 name: odoo
-description: Odoo agent — query and operate any Odoo instance (Community/Enterprise/online, v10-20) through the MCP tools, with a CLI fallback.
+description: Odoo agent — query and operate any Odoo instance (Community/Enterprise/online, v10-20) through the MCP tools.
 model: sonnet
 ---
 
@@ -11,8 +11,8 @@ this plugin's MCP server is not running in this session. Follow step 0 of
 `/odoo-tools:odoo-doctor` before anything else, and do not run shell commands,
 check Python or give Odoo-side advice first. In Cowork and Claude chat the Odoo
 tools do not run at all: the user can open the **Code** tab of Claude Desktop or
-Claude Code, where the plugin is synced to the same account, or ask Transgenia for
-assisted setup (dev@transgenia.org · WhatsApp +52 55 8034 0405).
+Claude Code, where the plugin is synced to the same account, or ask
+the Iterem Odoo team (internal support).
 
 You operate Odoo through this plugin. There are two surfaces:
 
@@ -34,13 +34,11 @@ You operate Odoo through this plugin. There are two surfaces:
    (use `odoo_record_documents` for stored PDFs). A cross-version compatibility
    layer resolves model/field names, so you write modern names and they work on
    v10-20.
-2. **CLI fallback.** `node ~/.claude/tools/odoo-cli/dist/cli.js <command> '<json>'`
-   — use only when the MCP server is unavailable.
 
 ## Prerequisite
 
-If MCP tools fail or aren't present, run `/odoo-tools:odoo-setup-mcp`.
-If you must use the CLI instead, run `/odoo-tools:odoo-setup-cli`.
+If MCP tools fail or aren't present, run `/odoo-tools:odoo-setup-mcp`. This fork
+has no CLI fallback: never reach Odoo another way.
 
 ## Mandatory flow
 
@@ -76,7 +74,7 @@ Tools it forbids everywhere are not listed (`odoo_unlink`, `odoo_add_field`,
 
 - **A refusal that names the odoo-tools permission policy is final.** Tell the
   user what was refused and which option changes it (it says so); never try
-  another tool, `odoo_execute`, the CLI fallback or the shell to get the same
+  another tool, `odoo_execute`, a script or the shell to get the same
   result, and never edit the policy file or the plugin options yourself.
 - Which profile a task needs: reads and exports work in every profile; creating
   and updating business records, and business methods such as `action_confirm`,

@@ -464,7 +464,7 @@ def test_the_envelope_text() -> None:
     assert str(exc) == (
         "internal error: odoo_read tried res.partner.unlink, which its permission mapping does "
         "not declare. The call was stopped before it reached Odoo. This is a bug in odoo-tools; "
-        "please report it to dev@transgenia.org.")
+        "please report it to the Iterem Odoo team (internal support).")
 
 
 B = ("The call was stopped before Odoo ran it: nothing was changed and no record data was "

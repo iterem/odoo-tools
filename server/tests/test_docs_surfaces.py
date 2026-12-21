@@ -172,7 +172,7 @@ def test_the_doctor_checks_the_surface_before_anything_else() -> None:
     gate = text[step0:step1]
     for phrase in ("Do not run shell commands", "virtual machine", "Odoo side",
                    "odoo-tools session diagnostics:", "**Code** tab",
-                   "dev@transgenia.org", "+52 55 8034 0405"):
+                   "the Iterem Odoo team"):
         assert phrase in gate, phrase
     # the support report runs the server's --diagnose on the plugin's own folders
     assert ('run_stdio.py" --diagnose --diag-dir "${CLAUDE_PLUGIN_DATA}/diagnostics" '
@@ -192,7 +192,7 @@ def test_both_listings_say_where_the_tools_run() -> None:
     for where, description in (("plugin.json", _manifest()["description"]),
                                ("marketplace entry", market["plugins"][0].get("description", ""))):
         assert _SURFACE_NOTE in description, where
-        assert "dev@transgenia.org" in description, where
+        assert "internal support only" in description, where
 
 
 def test_the_readme_says_where_it_runs_before_the_badges() -> None:
@@ -263,12 +263,12 @@ def test_a_cloud_session_is_not_promised_the_odoo_tools() -> None:
 def test_empty_cowork_panel_with_a_working_cli(path: str, start: str, end: str) -> None:
     guide = (ROOT / path).read_text(encoding="utf-8")
     route = " ".join(guide.split(start, 1)[1].split(end, 1)[0].lower().split())
-    for instruction in ("empty connector panel", "if the cli already works",
-                        "existing cli", "same persistent", "local", "same computer",
+    for instruction in ("empty connector panel", "local", "same computer",
                         "secure credential store", "without installing another copy"):
         assert instruction in route, instruction
 
 
+@pytest.mark.skip(reason="iterem fork: the CLI and deploy-local guides were removed")
 @pytest.mark.parametrize(("path", "section", "target"), [
     ("skills/odoo-setup-cli/SKILL.md", "## Step 4", ".claude/tools/odoo-cli/.env"),
     ("commands/deploy-local.md", "2. Create a credentials file", ".odoo-tools/mcp/odoo.env"),
@@ -338,8 +338,3 @@ def test_standard_connection_probes_only_the_selected_model_with_no_business_row
         assert '"model": "res.partner", "fields": ["name"]' not in text
         assert "observed_version" in text
 
-    cli_setup = (ROOT / "skills/odoo-setup-cli/SKILL.md").read_text(encoding="utf-8")
-    probe = cli_setup.split("node dist/cli.js search '", 1)[1].split("'", 1)[0]
-    args = json.loads(probe)
-    assert args["model"] == "<selected_model>" and args["fields"] == "id"
-    assert json.loads(args["domain"]) == [["id", "=", 0]] and args["limit"] == 1

@@ -55,13 +55,13 @@ FIRST_MESSAGE = (
     "odoo-tools: python3 is not runnable on this computer. In Claude Code the Odoo MCP "
     "server needs Python 3.9+ as python3 (README, Requirements). In Cowork and Claude chat "
     "the Odoo tools do not run with or without Python: use a local session of the Code tab "
-    "of Claude Desktop, or contact Transgenia (dev@transgenia.org, WhatsApp +52 55 8034 0405)."
+    "of Claude Desktop, or ask the Iterem Odoo team (internal support)."
 )
 # The surface notice, in its order.
 # The order of docs/product-rules.md, rule 3: the Code tab, then Transgenia's assisted
 # setup; then the Claude Code options and the doctor.
 SURFACE = ("In Cowork and Claude chat", "a local session of the Code tab of Claude Desktop",
-           "assisted setup by Transgenia: dev@transgenia.org, WhatsApp +52 55 8034 0405",
+           "the Iterem Odoo team (internal support)",
            "/plugin > odoo-tools > Configure options", "/odoo-tools:odoo-doctor diagnoses")
 LINE = re.compile(r"^odoo-tools session diagnostics: entrypoint=(\S+) server_last=(\S+) "
                   r"age_h=(\S+) diag_dir=(.+)$")

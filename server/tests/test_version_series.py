@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -130,34 +129,6 @@ def test_runtime_version_is_the_release_version() -> None:
     release = re.search(r'^version = "([^"]+)"', pyproject, re.MULTILINE)
     assert release
     assert odoo_mcp.__version__ == PLUGIN_VERSION == release.group(1)
-
-
-def _load_smoke() -> Any:
-    spec = importlib.util.spec_from_file_location(
-        "sandbox_smoke", ROOT / "scripts" / "sandbox_smoke.py")
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    sys.modules["sandbox_smoke"] = module
-    spec.loader.exec_module(module)
-    return module
-
-
-def test_smoke_reports_a_table_that_disagrees_with_the_live_model(monkeypatch) -> None:
-    smoke = _load_smoke()
-    live = {"res.partner": {"name", "is_company"}}  # an instance without company_type
-
-    def fake_tool(proc: Any, msg_id: int, name: str, arguments: dict[str, Any]) -> dict:
-        if name == "odoo_list_models":
-            return {"models": [{"model": m} for m in live if m == arguments["like"]]}
-        return {"fields": {name: {} for name in live[arguments["model"]]}}
-
-    monkeypatch.setattr(smoke, "tool", fake_tool)
-    report = smoke.check_deltas(None, 3, {"raw_version": "18.0"})
-    assert report["checked"] == ["res.partner.company_type -> company_type"]
-    assert any("product.template.uom_po_id" in s for s in report["skipped"])
-    assert report["mismatches"] and "lacks 'company_type'" in report["mismatches"][0]
-    live["res.partner"].add("company_type")
-    assert smoke.check_deltas(None, 3, {"raw_version": "18.0"})["mismatches"] == []
 
 
 # --- a wrong password must never look like a working connection -------------

@@ -1,18 +1,17 @@
 {
-  "name": "transgenia-odoo-tools",
+  "name": "iterem-odoo-tools",
   "metadata": {
-    "description": "Transgenia's Odoo tooling for Claude: a unified MCP server and CLI for Community, Enterprise and online instances across Odoo 10-20. Built by Transgenia, a Registered partner of Anthropic."
+    "description": "Iterem's audited fork of Transgenia's Odoo tooling for Claude (MIT)."
   },
   "owner": {
-    "name": "Transgenia",
-    "email": "dev@transgenia.org",
-    "url": "https://transgenia.org"
+    "name": "Iterem",
+    "url": "https://github.com/iterem/odoo-tools"
   },
   "plugins": [
     {
       "name": "odoo-tools",
       "source": "./",
-      "description": "Connect Claude to Odoo Community, Enterprise and Online (versions 10-20) through an MCP server with a permission policy and a cross-version compatibility layer, plus a CLI fallback. The Odoo tools run in Claude Code, including the Code tab of Claude Desktop; in Cowork and Claude chat the skills and commands load without the tools. Assisted setup by Transgenia: dev@transgenia.org.",
+      "description": "Connect Claude to Odoo Community, Enterprise and Online (versions 10-20) through an MCP server with a permission policy and a cross-version compatibility layer. The Odoo tools run in Claude Code, including the Code tab of Claude Desktop; in Cowork and Claude chat the skills and commands load without the tools. Iterem's audited fork; internal support only.",
       "version": "1.6.7",
       "license": "MIT",
       "keywords": [

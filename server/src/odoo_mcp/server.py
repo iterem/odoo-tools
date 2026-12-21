@@ -320,7 +320,10 @@ class McpServer:
             status, failure = "error", exc
             log.exception("tool %s failed unexpectedly", name)
             self.diag.crash(exc, "tool")
-            return _tool_result(f"internal error in {name}: {exc}", is_error=True)
+            # iterem: the class name only; the message can echo Odoo or server
+            # detail, and it stays in the local log above.
+            return _tool_result(f"internal error in {name}: {type(exc).__name__}",
+                                is_error=True)
         finally:
             elapsed = time.monotonic() - started
             # Layer B refusals carry their own layer and rule; the class name only of

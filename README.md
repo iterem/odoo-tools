@@ -1,5 +1,7 @@
 # MCP-Odoo-Tools: CE, EE & online (Odoo 10-20)
 
+> **Iterem fork.** `iterem/odoo-tools` is Iterem's security-audited fork of Transgenia's odoo-tools (MIT). Install it only from this repository's `iterem` branch; what changed and why is in [ITEREM.md](ITEREM.md).
+
 The Standard server runs locally and talks to the Odoo instance the user selects.
 For Odoo 20, the Community sandbox is exercised directly. Enterprise and Odoo Online
 need a licensed instance with external API access and permissions for the target
@@ -13,9 +15,9 @@ models; acceptance of those tenant-specific paths is separate.
 > account, or ask Transgenia for assisted setup (dev@transgenia.org, WhatsApp
 > +52 55 8034 0405). See [Where it works](#where-it-works).
 
-The [directory edition for Cowork](https://github.com/Transgenia/MCP-Odoo-Tools-CE-EE-and-online/blob/b396533fc83053b264a611d6ef76b681dede3521/README.md) uses the Odoo connector already authorized by each organization. Its connection check reads the Odoo server version. The instructions below apply to the full local edition.
+The [directory edition for Cowork](https://github.com/iterem/odoo-tools/blob/b396533fc83053b264a611d6ef76b681dede3521/README.md) uses the Odoo connector already authorized by each organization. Its connection check reads the Odoo server version. The instructions below apply to the full local edition.
 
-[![CI](https://github.com/Transgenia/MCP-Odoo-Tools-CE-EE-and-online/actions/workflows/ci.yml/badge.svg)](https://github.com/Transgenia/MCP-Odoo-Tools-CE-EE-and-online/actions/workflows/ci.yml)
+[![CI](https://github.com/iterem/odoo-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/iterem/odoo-tools/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](server/pyproject.toml)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-orange)](https://modelcontextprotocol.io)
@@ -185,14 +187,14 @@ Install it once, from Transgenia's marketplace, in **one** of these two ways.
 **Inside Claude Code** (typed in a session):
 
 ```text
-/plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online
+/plugin install odoo-tools --marketplace iterem/odoo-tools
 /odoo-tools:odoo-setup-mcp
 ```
 
 **In a terminal** (PowerShell, Terminal or bash), for every folder:
 
 ```bash
-claude plugin install odoo-tools --marketplace Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user
+claude plugin install odoo-tools --marketplace iterem/odoo-tools --scope user
 ```
 
 then start Claude Code and type `/odoo-tools:odoo-setup-mcp`. A `/plugin` command
@@ -204,7 +206,7 @@ Code 2.1.275 or later). On an older Claude Code, add the marketplace first, insi
 Claude Code:
 
 ```text
-/plugin marketplace add Transgenia/MCP-Odoo-Tools-CE-EE-and-online
+/plugin marketplace add iterem/odoo-tools
 /plugin install odoo-tools
 ```
 

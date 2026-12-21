@@ -39,10 +39,10 @@ from odoo_mcp.server import McpServer, serve
 HOME = os.path.expanduser("~")
 TEST_FOLDER = os.path.join(HOME, "Downloads", "Test-Oct2026")
 RUN_STDIO = Path(__file__).resolve().parents[1] / "run_stdio.py"
-UPDATE = ["claude plugin marketplace update transgenia-odoo-tools",
-          "claude plugin update odoo-tools@transgenia-odoo-tools --scope user"]
+UPDATE = ["claude plugin marketplace update iterem-odoo-tools",
+          "claude plugin update odoo-tools@iterem-odoo-tools --scope user"]
 INSTALL = ("claude plugin install odoo-tools --marketplace "
-           "Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user")
+           "iterem/odoo-tools --scope user")
 
 # `claude plugin list --json` as Claude Code 2.1.314 prints it, inside the project
 # folder of the Windows case (fields the check does not read are left out).
@@ -50,13 +50,13 @@ WINDOWS_LIST: list[dict[str, Any]] = [
     {"id": "odoo-tools@anthropic-plugin-directory", "version": "1.4.0-26de374ed2c6",
      "scope": "project", "enabled": True, "projectPath": TEST_FOLDER, "projectEnabled": True,
      "hasUserConfig": True},
-    {"id": "odoo-tools@transgenia-odoo-tools", "version": "1.5.1", "scope": "user",
+    {"id": "odoo-tools@iterem-odoo-tools", "version": "1.5.1", "scope": "user",
      "enabled": True, "hasUserConfig": True},
     {"id": "odoo-tools-premium@synced", "version": "0.2.0", "scope": "synced",
      "enabled": True},
     {"id": "odoo-tools@synced", "version": "unknown", "scope": "synced", "enabled": True,
      "installPath": "", "noteDetails": [{"type": "synced-plugin-shadowed",
-                                         "related": "odoo-tools@transgenia-odoo-tools"}]},
+                                         "related": "odoo-tools@iterem-odoo-tools"}]},
 ]
 
 SECRET = "4d1f-NOT-A-REAL-KEY-9c2e"
@@ -85,7 +85,7 @@ def _schema(with_policy: bool) -> dict[str, Any]:
     return schema
 
 
-def _options(plugin_id: str = "odoo-tools@transgenia-odoo-tools", with_policy: bool = True,
+def _options(plugin_id: str = "odoo-tools@iterem-odoo-tools", with_policy: bool = True,
              configured: tuple[str, ...] = ("odoo_url", "odoo_db", "odoo_login",
                                             "odoo_api_key"),
              **inputs: str) -> dict[str, Any]:
@@ -122,8 +122,8 @@ def test_parse_version(text: Any, expected: Any) -> None:
 
 
 @pytest.mark.parametrize(("diag", "audit", "copy"), [
-    ("/home/u/.claude/plugins/data/odoo-tools-transgenia-odoo-tools/diagnostics", "",
-     "odoo-tools@transgenia-odoo-tools"),
+    ("/home/u/.claude/plugins/data/odoo-tools-iterem-odoo-tools/diagnostics", "",
+     "odoo-tools@iterem-odoo-tools"),
     (r"C:\Users\u\.claude\plugins\data\odoo-tools-anthropic-plugin-directory\diagnostics",
      "", "odoo-tools@anthropic-plugin-directory"),
     ("off", "/home/u/.claude/plugins/data/odoo-tools-synced/audit", "odoo-tools@synced"),
@@ -140,13 +140,13 @@ def test_plugin_identity_names_the_copy_from_its_data_folder(diag: str, audit: s
 
 
 def test_odoo_version_names_the_copy_even_when_the_policy_is_locked(tmp_path: Path) -> None:
-    data = tmp_path / ".claude" / "plugins" / "data" / "odoo-tools-transgenia-odoo-tools"
+    data = tmp_path / ".claude" / "plugins" / "data" / "odoo-tools-iterem-odoo-tools"
     server = McpServer(Settings(policy_profile="readonyl", diag_dir=str(data / "diagnostics"),
                                 audit_dir="off"))
     result = server.call_tool({"name": "odoo_version", "arguments": {}})
     body = json.loads(result["content"][0]["text"])
     assert body["plugin"] == {"name": "odoo-tools", "version": __version__,
-                              "copy": "odoo-tools@transgenia-odoo-tools"}
+                              "copy": "odoo-tools@iterem-odoo-tools"}
     assert "note" in body and "policy" in body  # locked: the cause, not a success
 
 
@@ -178,7 +178,7 @@ def test_the_windows_case_finds_the_duplicate_and_the_old_copy() -> None:
     report = check_copies(WINDOWS_LIST)
     codes = [p["code"] for p in report.problems]
     assert codes == ["duplicates", "no-policy"]
-    assert report.data["keep"] == "odoo-tools@transgenia-odoo-tools"
+    assert report.data["keep"] == "odoo-tools@iterem-odoo-tools"
     assert "1.4.0-26de374ed2c6" in report.problems[1]["text"]
     # The exact commands, for the terminal, from the project folder.
     assert report.terminal == [
@@ -210,7 +210,7 @@ def test_an_old_synced_copy_alone_gets_the_current_install_command() -> None:
     report = check_copies([synced])
     assert [p["code"] for p in report.problems] == ["no-policy"]
     assert report.terminal == [("claude plugin install odoo-tools --marketplace "
-                                "Transgenia/MCP-Odoo-Tools-CE-EE-and-online --scope user")]
+                                "iterem/odoo-tools --scope user")]
 
 
 def test_two_current_copies_keep_transgenias_and_drop_the_other() -> None:
@@ -218,7 +218,7 @@ def test_two_current_copies_keep_transgenias_and_drop_the_other() -> None:
          "enabled": True}
     report = check_copies([a, WINDOWS_LIST[1]])
     assert [p["code"] for p in report.problems] == ["duplicates"]
-    assert report.data["keep"] == "odoo-tools@transgenia-odoo-tools"
+    assert report.data["keep"] == "odoo-tools@iterem-odoo-tools"
     assert report.terminal == [
         "claude plugin uninstall odoo-tools@anthropic-plugin-directory --scope user"]
 
@@ -240,9 +240,9 @@ def test_one_plugin_id_installed_in_two_scopes_is_one_copy(here: bool,
         monkeypatch.setattr(install_check, "_current_folder",
                             lambda: os.path.join(HOME, "projects", "two"))
     entries = [
-        {"id": "odoo-tools@transgenia-odoo-tools", "version": "1.6.0", "scope": "user",
+        {"id": "odoo-tools@iterem-odoo-tools", "version": "1.6.0", "scope": "user",
          "enabled": True, "projectPath": None, "projectEnabled": here},
-        {"id": "odoo-tools@transgenia-odoo-tools", "version": "1.6.0", "scope": "project",
+        {"id": "odoo-tools@iterem-odoo-tools", "version": "1.6.0", "scope": "project",
          "enabled": True, "projectPath": os.path.join(HOME, "projects", "two"),
          "projectEnabled": here},
     ]
@@ -274,7 +274,7 @@ def test_an_old_copy_from_transgenias_marketplace_is_updated_not_reinstalled() -
     # Uninstall then install --marketplace reused the outdated local copy of the
     # marketplace and put 1.4.0 back, a loop; marketplace update then plugin update
     # moved it (Claude Code 2.1.314).
-    old = {"id": "odoo-tools@transgenia-odoo-tools", "version": "1.4.0", "scope": "user",
+    old = {"id": "odoo-tools@iterem-odoo-tools", "version": "1.4.0", "scope": "user",
            "enabled": True}
     report = check_copies([old])
     assert [p["code"] for p in report.problems] == ["no-policy"]
@@ -282,15 +282,15 @@ def test_an_old_copy_from_transgenias_marketplace_is_updated_not_reinstalled() -
 
 
 def test_an_old_project_copy_is_updated_from_its_folder() -> None:
-    old = {"id": "odoo-tools@transgenia-odoo-tools", "version": "1.4.0", "scope": "project",
+    old = {"id": "odoo-tools@iterem-odoo-tools", "version": "1.4.0", "scope": "project",
            "enabled": True, "projectPath": TEST_FOLDER, "projectEnabled": True}
     assert check_copies([old]).terminal == [
         "cd ~/Downloads/Test-Oct2026", UPDATE[0],
-        "claude plugin update odoo-tools@transgenia-odoo-tools --scope project"]
+        "claude plugin update odoo-tools@iterem-odoo-tools --scope project"]
 
 
 def test_a_known_marketplace_is_updated_before_an_install() -> None:
-    disabled = {"id": "odoo-tools@transgenia-odoo-tools", "version": "1.5.1", "scope": "user",
+    disabled = {"id": "odoo-tools@iterem-odoo-tools", "version": "1.5.1", "scope": "user",
                 "enabled": False}
     report = check_copies([disabled])
     assert [p["code"] for p in report.problems] == ["none"]
@@ -346,7 +346,7 @@ def test_an_unconfigured_copy_lists_what_is_missing_and_where_to_type_it() -> No
     report = check_options(doc)
     assert [p["code"] for p in report.problems] == ["missing", "missing", "missing",
                                                     "no-credential"]
-    assert report.session == ["/plugin configure odoo-tools@transgenia-odoo-tools"]
+    assert report.session == ["/plugin configure odoo-tools@iterem-odoo-tools"]
     assert report.terminal == []  # a slash command never goes to the terminal
 
 
@@ -367,7 +367,7 @@ def test_the_url_must_be_scheme_and_host(url: str, fragment: str) -> None:
     report = check_options(_options(odoo_url=url))
     assert [p["code"] for p in report.problems] == ["url"]
     assert fragment in report.problems[0]["text"]
-    assert report.session == ["/plugin configure odoo-tools@transgenia-odoo-tools"]
+    assert report.session == ["/plugin configure odoo-tools@iterem-odoo-tools"]
 
 
 def test_a_url_with_a_user_name_and_password_is_refused_and_never_echoed() -> None:
@@ -415,7 +415,9 @@ def test_a_url_without_a_host_is_not_shown_at_all() -> None:
 def test_plain_http_is_fine_on_this_computer_only() -> None:
     local = check_options(_options(odoo_url="http://localhost:8069"))
     remote = check_options(_options(odoo_url="http://erp.example.com"))
-    assert local.warnings == [] and "unencrypted" in remote.warnings[0]
+    # iterem: plain http to another computer is a problem (the server refuses it).
+    assert local.warnings == [] and not any("unencrypted" in p["text"] for p in local.problems)
+    assert any("unencrypted" in problem["text"] for problem in remote.problems)
 
 
 def test_a_sensitive_value_is_never_printed_whatever_the_input_holds() -> None:
@@ -475,7 +477,7 @@ def test_the_checks_read_utf8_whatever_the_code_page(tmp_path: Path) -> None:
 def test_the_json_report_is_machine_readable() -> None:
     code, text = _run("copies", WINDOWS_LIST, as_json=True)
     body = json.loads(text)
-    assert code == 1 and body["ok"] is False and body["keep"] == "odoo-tools@transgenia-odoo-tools"
+    assert code == 1 and body["ok"] is False and body["keep"] == "odoo-tools@iterem-odoo-tools"
     assert [c["state"] for c in body["copies"]] == ["active", "active", "shadowed"]
 
 
